@@ -8,15 +8,15 @@ import (
 	"github.com/zavu1on/pm/internal/prompt"
 )
 
-func (a *App) runOpen(args []string) int {
-	fs := flag.NewFlagSet("open", flag.ContinueOnError)
+func (a *App) runStart(args []string) int {
+	fs := flag.NewFlagSet("start", flag.ContinueOnError)
 	fs.SetOutput(a.deps.Stderr)
 	positional, err := parseInterspersed(fs, args)
 	if err != nil {
 		return ExitUsage
 	}
 	if len(positional) > 1 {
-		fmt.Fprintln(a.deps.Stderr, "pm: open accepts at most one profile name")
+		fmt.Fprintln(a.deps.Stderr, "pm: start accepts at most one profile name")
 		return ExitUsage
 	}
 
@@ -48,7 +48,7 @@ func (a *App) runOpen(args []string) int {
 			}
 			options[i] = prompt.Option{Value: p.Name, Label: fmt.Sprintf("%s (%s)", p.Name, status)}
 		}
-		selected, err := a.deps.Prompt.Select("Select a profile to open", options)
+		selected, err := a.deps.Prompt.Select("Select a profile to start", options)
 		if err != nil {
 			return a.handlePromptErr(err)
 		}

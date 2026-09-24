@@ -7,15 +7,15 @@ import (
 	"github.com/zavu1on/pm/internal/prompt"
 )
 
-func (a *App) runClose(args []string) int {
-	fs := flag.NewFlagSet("close", flag.ContinueOnError)
+func (a *App) runStop(args []string) int {
+	fs := flag.NewFlagSet("stop", flag.ContinueOnError)
 	fs.SetOutput(a.deps.Stderr)
 	positional, err := parseInterspersed(fs, args)
 	if err != nil {
 		return ExitUsage
 	}
 	if len(positional) > 1 {
-		fmt.Fprintln(a.deps.Stderr, "pm: close accepts at most one profile name")
+		fmt.Fprintln(a.deps.Stderr, "pm: stop accepts at most one profile name")
 		return ExitUsage
 	}
 
@@ -53,7 +53,7 @@ func (a *App) runClose(args []string) int {
 			fmt.Fprintln(a.deps.Stdout, "No running sessions")
 			return ExitOK
 		}
-		selected, err := a.deps.Prompt.Select("Select a session to close", options)
+		selected, err := a.deps.Prompt.Select("Select a session to stop", options)
 		if err != nil {
 			return a.handlePromptErr(err)
 		}
@@ -72,6 +72,6 @@ func (a *App) runClose(args []string) int {
 	if err := a.deps.Tmux.KillSession(name); err != nil {
 		return a.errorf("%v", err)
 	}
-	fmt.Fprintf(a.deps.Stdout, "Session %s closed\n", name)
+	fmt.Fprintf(a.deps.Stdout, "Session %s stopped\n", name)
 	return ExitOK
 }

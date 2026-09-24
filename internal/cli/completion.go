@@ -12,8 +12,8 @@ const zshCompletionScript = `_pm() {
     'list:show profiles'
     'add:create a profile'
     'remove:remove a profile'
-    'open:open a profile in tmux'
-    'close:close a profile session'
+    'start:start a profile in tmux'
+    'stop:stop a profile session'
     'help:show help'
     'completion:completion script'
   )
@@ -22,7 +22,7 @@ const zshCompletionScript = `_pm() {
     return
   fi
   case $words[2] in
-    open|close|remove|rm)
+    start|stop|remove|rm)
       (( CURRENT == 3 )) || return
       profiles=(${(f)"$(pm __complete profiles 2>/dev/null)"})
       _describe 'profile' profiles

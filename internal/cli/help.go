@@ -62,12 +62,12 @@ func (a *App) printCommandHelp(cmd *command) {
 		fs, _ := a.removeFlagSet()
 		fs.SetOutput(out)
 		fs.PrintDefaults()
-	case "open":
-		fmt.Fprintln(out, "Usage: pm open [<name>]")
+	case "start":
+		fmt.Fprintln(out, "Usage: pm start [<name>]")
 		fmt.Fprintln(out, "If a session for the profile already exists, it attaches to it;")
 		fmt.Fprintln(out, "profile changes made after the session was created do not apply to its windows.")
-	case "close":
-		fmt.Fprintln(out, "Usage: pm close [<name>]")
+	case "stop":
+		fmt.Fprintln(out, "Usage: pm stop [<name>]")
 	case "completion":
 		fmt.Fprintln(out, "Usage: pm completion zsh")
 	case "help":

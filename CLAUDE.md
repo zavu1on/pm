@@ -37,7 +37,7 @@ internal/
 
 - `main.go` — единственное место, собирающее реальные зависимости (`defaultDeps()`) и передающее их в `cli.New(deps).Run(os.Args[1:])`.
 - `cli.SessionManager` и `cli.Prompter` — интерфейсы, которые `tmux.Client` и `prompt.New()` реализуют; в тестах CLI подменяются фейками.
-- Каждая подкоманда — свой `*.go` файл в `internal/cli/` (list.go, add.go, remove.go, open.go, close.go, help.go, completion.go) со своим `flag.FlagSet` (`flag.ContinueOnError`, вывод в `Deps.Stderr`, а не в глобальный `os.Stderr`).
+- Каждая подкоманда — свой `*.go` файл в `internal/cli/` (list.go, add.go, remove.go, start.go, stop.go, help.go, completion.go) со своим `flag.FlagSet` (`flag.ContinueOnError`, вывод в `Deps.Stderr`, а не в глобальный `os.Stderr`).
 
 ### tmux-специфичные инварианты (см. `internal/tmux/tmux.go`)
 

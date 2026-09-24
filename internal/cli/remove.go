@@ -74,7 +74,7 @@ func (a *App) runRemove(args []string) int {
 	if !autoYes {
 		var question string
 		if running {
-			question = fmt.Sprintf("Session %q is running. Close it and remove the profile?", name)
+			question = fmt.Sprintf("Session %q is running. Stop it and remove the profile?", name)
 		} else {
 			question = fmt.Sprintf("Remove profile %q?", name)
 		}

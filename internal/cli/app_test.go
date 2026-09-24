@@ -97,12 +97,12 @@ func TestHelpCommand(t *testing.T) {
 	}
 
 	env2 := newTestEnv(t)
-	code = env2.app.Run([]string{"help", "open"})
+	code = env2.app.Run([]string{"help", "start"})
 	if code != ExitOK {
 		t.Fatalf("code = %d", code)
 	}
-	if !strings.Contains(env2.stdout.String(), "pm open") {
-		t.Errorf("expected open help: %s", env2.stdout.String())
+	if !strings.Contains(env2.stdout.String(), "pm start") {
+		t.Errorf("expected start help: %s", env2.stdout.String())
 	}
 
 	env3 := newTestEnv(t)

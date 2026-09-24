@@ -5,9 +5,9 @@ import (
 	"testing"
 )
 
-func TestCloseNotFound(t *testing.T) {
+func TestStopNotFound(t *testing.T) {
 	env := newTestEnv(t)
-	code := env.app.Run([]string{"close", "ghost"})
+	code := env.app.Run([]string{"stop", "ghost"})
 	if code != ExitError {
 		t.Fatalf("code = %d", code)
 	}
@@ -16,11 +16,11 @@ func TestCloseNotFound(t *testing.T) {
 	}
 }
 
-func TestCloseNotRunning(t *testing.T) {
+func TestStopNotRunning(t *testing.T) {
 	env := newTestEnv(t)
 	addProfile(t, env.store, "api", "")
 
-	code := env.app.Run([]string{"close", "api"})
+	code := env.app.Run([]string{"stop", "api"})
 	if code != ExitOK {
 		t.Fatalf("code = %d", code)
 	}
@@ -29,16 +29,16 @@ func TestCloseNotRunning(t *testing.T) {
 	}
 }
 
-func TestCloseSuccess(t *testing.T) {
+func TestStopSuccess(t *testing.T) {
 	env := newTestEnv(t)
 	addProfile(t, env.store, "api", "")
 	env.tmux.sessions["api"] = true
 
-	code := env.app.Run([]string{"close", "api"})
+	code := env.app.Run([]string{"stop", "api"})
 	if code != ExitOK {
 		t.Fatalf("code = %d", code)
 	}
-	if !strings.Contains(env.stdout.String(), "closed") {
+	if !strings.Contains(env.stdout.String(), "stopped") {
 		t.Errorf("wrong message: %s", env.stdout.String())
 	}
 	if len(env.tmux.killCalls) != 1 {
@@ -46,11 +46,11 @@ func TestCloseSuccess(t *testing.T) {
 	}
 }
 
-func TestCloseNoneRunningWithoutName(t *testing.T) {
+func TestStopNoneRunningWithoutName(t *testing.T) {
 	env := newTestEnv(t)
 	addProfile(t, env.store, "api", "")
 
-	code := env.app.Run([]string{"close"})
+	code := env.app.Run([]string{"stop"})
 	if code != ExitOK {
 		t.Fatalf("code = %d", code)
 	}
@@ -59,13 +59,13 @@ func TestCloseNoneRunningWithoutName(t *testing.T) {
 	}
 }
 
-func TestCloseViaSelect(t *testing.T) {
+func TestStopViaSelect(t *testing.T) {
 	env := newTestEnv(t)
 	addProfile(t, env.store, "api", "")
 	env.tmux.sessions["api"] = true
 	env.prompt.selectValue = "api"
 
-	code := env.app.Run([]string{"close"})
+	code := env.app.Run([]string{"stop"})
 	if code != ExitOK {
 		t.Fatalf("code = %d", code)
 	}

@@ -5,9 +5,9 @@ import (
 	"testing"
 )
 
-func TestOpenNotFound(t *testing.T) {
+func TestStartNotFound(t *testing.T) {
 	env := newTestEnv(t)
-	code := env.app.Run([]string{"open", "ghost"})
+	code := env.app.Run([]string{"start", "ghost"})
 	if code != ExitError {
 		t.Fatalf("code = %d", code)
 	}
@@ -16,10 +16,10 @@ func TestOpenNotFound(t *testing.T) {
 	}
 }
 
-func TestOpenTmuxUnavailable(t *testing.T) {
+func TestStartTmuxUnavailable(t *testing.T) {
 	env := newTestEnv(t)
 	env.tmux.available = false
-	code := env.app.Run([]string{"open", "api"})
+	code := env.app.Run([]string{"start", "api"})
 	if code != ExitError {
 		t.Fatalf("code = %d", code)
 	}
@@ -28,11 +28,11 @@ func TestOpenTmuxUnavailable(t *testing.T) {
 	}
 }
 
-func TestOpenMissingDir(t *testing.T) {
+func TestStartMissingDir(t *testing.T) {
 	env := newTestEnv(t)
 	addProfile(t, env.store, "api", "/nonexistent/path/for/pm/test")
 
-	code := env.app.Run([]string{"open", "api"})
+	code := env.app.Run([]string{"start", "api"})
 	if code != ExitError {
 		t.Fatalf("code = %d", code)
 	}
@@ -41,11 +41,11 @@ func TestOpenMissingDir(t *testing.T) {
 	}
 }
 
-func TestOpenNewSession(t *testing.T) {
+func TestStartNewSession(t *testing.T) {
 	env := newTestEnv(t)
 	p := addProfile(t, env.store, "api", "")
 
-	code := env.app.Run([]string{"open", "api"})
+	code := env.app.Run([]string{"start", "api"})
 	if code != ExitOK {
 		t.Fatalf("code = %d, stderr=%s", code, env.stderr.String())
 	}
@@ -57,12 +57,12 @@ func TestOpenNewSession(t *testing.T) {
 	}
 }
 
-func TestOpenExistingSession(t *testing.T) {
+func TestStartExistingSession(t *testing.T) {
 	env := newTestEnv(t)
 	addProfile(t, env.store, "api", "")
 	env.tmux.sessions["api"] = true
 
-	code := env.app.Run([]string{"open", "api"})
+	code := env.app.Run([]string{"start", "api"})
 	if code != ExitOK {
 		t.Fatalf("code = %d, stderr=%s", code, env.stderr.String())
 	}
@@ -74,12 +74,12 @@ func TestOpenExistingSession(t *testing.T) {
 	}
 }
 
-func TestOpenViaSelect(t *testing.T) {
+func TestStartViaSelect(t *testing.T) {
 	env := newTestEnv(t)
 	addProfile(t, env.store, "api", "")
 	env.prompt.selectValue = "api"
 
-	code := env.app.Run([]string{"open"})
+	code := env.app.Run([]string{"start"})
 	if code != ExitOK {
 		t.Fatalf("code = %d, stderr=%s", code, env.stderr.String())
 	}
